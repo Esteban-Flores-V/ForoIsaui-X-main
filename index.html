@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foro Estudiantil - ISAUI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="https://isaui.edu.ar/wp-content/uploads/2020/08/blanco-isaui.png" alt="Logo ISAUI" class="logo-img">
+                    <div class="logo-text">
+                        <h1>Foro Estudiantil ISAUI</h1>
+                        <p>Instituto Superior Arturo Umberto Illia</p>
+                    </div>
+                </div>
+                <div class="user-actions">
+                    <div class="user-info" id="user-info">
+                        <span class="user-avatar" id="user-avatar">👤</span>
+                        <span class="user-name" id="user-name"></span>
+                    </div>
+                    <button class="btn btn-secondary" id="login-btn">Iniciar Sesión</button>
+                    <button class="btn btn-secondary" id="logout-btn">Cerrar Sesión</button>
+                    <button class="btn btn-primary" id="new-thread-btn">Nuevo Tema</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Loading Indicator -->
+            <div id="loading-indicator" class="loading-indicator">
+                <div class="spinner"></div>
+                <p>Cargando contenido...</p>
+            </div>
+
+            <!-- Alert Container -->
+            <div id="alert-container"></div>
+
+            <!-- Statistics -->
+            <div class="forum-stats">
+                <div class="stat-card">
+                    <h3>Temas Activos</h3>
+                    <p id="total-posts">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Respuestas Hoy</h3>
+                    <p id="respuestas-hoy">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Archivos Multimedia</h3>
+                    <p id="total-multimedia">0</p>
+                </div>
+            </div>
+
+            <!-- Forum Content -->
+            <div class="forum-container">
+                <!-- Main Forum Area -->
+                <div class="forum-content">
+                    <div class="forum-header">
+                        <h2>Temas Recientes</h2>
+                        <div class="forum-filters">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="general">General</button>
+        <button class="filter-btn" data-filter="desarrollo-software">Desarrollo de Software</button>
+        <button class="filter-btn" data-filter="diseño-espacios">Diseño de Espacios</button>
+        <button class="filter-btn" data-filter="guia-trekking-montaña">Guía de Trekking</button>
+        <button class="filter-btn" data-filter="enfermeria">Enfermería</button>
+        <button class="filter-btn" data-filter="turismo">Turismo</button>
+    </div>
+                    </div>
+                    <div id="lista-posts" class="posts-container">
+                        <!-- Posts loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <!-- Popular Topics -->
+                    <div class="sidebar-card">
+                        <h3>🏷️ Carreras ISAUI</h3>
+    <ul class="trending-topics">
+        <li class="trending-topic" onclick="filterPosts('desarrollo-software')">
+            <h4>Desarrollo de Software</h4>
+            <p>Tecnicatura en Desarrollo de Software</p>
+        </li>
+        <li class="trending-topic" onclick="filterPosts('diseño-espacios')">
+            <h4>Diseño de Espacios</h4>
+            <p>Tecnicatura en Diseño de Espacios</p>
+        </li>
+        <li class="trending-topic" onclick="filterPosts('guia-trekking-montaña')">
+            <h4>Guía de Trekking y Montaña</h4>
+            <p>Tecnicatura en Guía de Trekking</p>
+        </li>
+        <li class="trending-topic" onclick="filterPosts('enfermeria')">
+            <h4>Enfermería</h4>
+            <p>Tecnicatura Superior en Enfermería</p>
+        </li>
+        <li class="trending-topic" onclick="filterPosts('turismo')">
+            <h4>Turismo</h4>
+            <p>Tecnicatura en Turismo</p>
+        </li>
+    </ul>
+                    </div>
+
+                    <!-- Upcoming Events -->
+                    <div class="sidebar-card">
+                        <h3>Eventos Próximos</h3>
+                        <ul class="trending-topics">
+                            <li class="trending-topic">
+                                <h4>Workshop / Muestra Isaui</h4>
+                                <p>6 de Noviembre</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Forum Rules -->
+                    <div class="sidebar-card">
+                        <h3>Normas del Foro</h3>
+                        <ul class="trending-topics">
+                            <li class="trending-topic">
+                                <p>Respeto hacia todos los miembros</p>
+                            </li>
+                            <li class="trending-topic">
+                                <p>Contenido relacionado con la institución</p>
+                            </li>
+                            <li class="trending-topic">
+                                <p>No compartir información personal</p>
+                            </li>
+                            <li class="trending-topic">
+                                <p>Máximo 5 archivos por publicación</p>
+                            </li>
+                            <li class="trending-topic">
+                                <p>Archivos máximo 5MB</p>
+                            </li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- New Thread Modal -->
+    <div class="modal" id="new-thread-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Crear Nuevo Tema</h2>
+                <button class="close-btn" id="close-modal">&times;</button>
+            </div>
+            <form id="new-thread-form">
+                <div class="form-group">
+                    <label for="thread-title">Título *</label>
+                    <input type="text" id="thread-title" class="form-control" 
+                           placeholder="Escribe un título descriptivo" required minlength="5">
+                </div>
+                <div class="form-group">
+                    <label for="thread-category">Categoría *</label>
+                    <select id="thread-category" class="form-control" required>
+                        <option value="">Selecciona una carrera</option>
+                        <option value="General">General - Discusiones del instituto</option>
+                        <option value="Desarrollo de Software">Desarrollo de Software</option>
+                        <option value="Diseño de Espacios">Diseño de Espacios</option>
+                        <option value="Guía de Trekking y Montaña">Guía de Trekking y Montaña</option>
+                        <option value="Enfermería">Enfermería</option>
+                        <option value="Turismo">Turismo</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="thread-content">Contenido *</label>
+                    <textarea id="thread-content" class="form-control" 
+                              placeholder="Describe tu pregunta o tema de discusión" 
+                              required minlength="10" rows="6"></textarea>
+                </div>
+                
+                <!-- Sección Multimedia para Nuevo Post -->
+                <div class="media-upload-section">
+                    <h4 style="margin-bottom: 15px;">🖼️ Multimedia (Opcional)</h4>
+                    <div class="media-upload-buttons">
+                        <button type="button" class="btn btn-media" onclick="triggerMediaUpload('post')">
+                            📷 Subir Imagen/Video
+                        </button>
+                        <button type="button" class="btn btn-giphy" onclick="openGiphyModal('post')">
+                            🎬 Buscar GIF
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="clearMedia('post')">
+                            🗑️ Limpiar
+                        </button>
+                    </div>
+                    <div id="post-media-preview" class="media-preview">
+                        <!-- Vista previa de multimedia se insertará aquí -->
+                    </div>
+                    <div class="upload-info">
+                        <small>Máximo 5 archivos • Máximo 5MB por archivo • Imágenes: JPEG, PNG, GIF, WebP • Videos: MP4, WebM, OGG</small>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-thread">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Publicar Tema</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Login -->
+<div id="login-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Iniciar Sesión / Registrarse</h2>
+            <button id="close-login-modal" class="close-btn">&times;</button>
+        </div>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-name">Nombre de Usuario *</label>
+                <input type="text" id="login-name" class="form-control" placeholder="Tu nombre o apodo" required maxlength="30">
+                <small class="form-help">Este será tu nombre visible en el foro</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="login-email">Email *</label>
+                <input type="email" id="login-email" class="form-control" placeholder="tu@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="login-password">Contraseña *</label>
+                <input type="password" id="login-password" class="form-control" placeholder="Crea una contraseña segura" required minlength="6">
+                <small class="form-help">Mínimo 6 caracteres</small>
+            </div>
+            
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Registrarse & Iniciar Sesión</button>
+                <button type="button" id="cancel-login" class="btn-secondary">Cancelar</button>
+            </div>
+            
+            <div class="login-info">
+                <p>🔒 Para demostración, usa cualquier email válido</p>
+                <p style="font-size: 12px; margin-top: 8px;">Tu nombre será visible en tus publicaciones</p>
+            </div>
+        </form>
+    </div>
+</div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-logo">
+                <img src="https://isaui.edu.ar/wp-content/uploads/2020/08/blanco-isaui.png" alt="Logo ISAUI">
+                <span>ISAUI</span>
+            </div>
+            <p>Foro Estudiantil del Instituto Superior Arturo Umberto Illia</p>
+            <div class="footer-links">
+                <a href="#">Inicio</a>
+                <a href="#">Normas</a>
+                <a href="#">Contacto</a>
+                <a href="#">Ayuda</a>
+            </div>
+            <p class="footer-copyright">© 2024 ISAUI - Todos los derechos reservados</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

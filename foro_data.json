@@ -1,0 +1,137 @@
+{
+  "posts": [
+    {
+      "id": 8,
+      "titulo": "Noticias Isaui",
+      "autor": "Esteban",
+      "categoria": "General",
+      "contenido": "jojo Lio sale en la tele",
+      "fecha": "2025-11-06T00:39:58.859Z",
+      "votos": 0,
+      "votosUsuarios": {},
+      "multimedia": [
+        {
+          "type": "image",
+          "url": "/uploads/1762389555799-706687765.png",
+          "caption": ""
+        }
+      ],
+      "respuestas": []
+    },
+    {
+      "id": 7,
+      "titulo": "Hola.",
+      "autor": "Esteban",
+      "categoria": "General",
+      "contenido": "Puedo caer a isaui asi??",
+      "fecha": "2025-11-05T18:11:21.538Z",
+      "votos": 0,
+      "votosUsuarios": {
+        "user_1762389721334_e0gycgtgy": "down"
+      },
+      "multimedia": [
+        {
+          "type": "image",
+          "url": "/uploads/1762366280122-800552500.jpeg",
+          "caption": ""
+        }
+      ],
+      "respuestas": [
+        {
+          "id": 6,
+          "autor": "Messi",
+          "contenido": "Hola, no.",
+          "fecha": "2025-11-06T00:43:25.941Z",
+          "votos": 1,
+          "votosUsuarios": {
+            "user_1762389721334_e0gycgtgy": "up"
+          },
+          "multimedia": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "PADRINOS MAGICOS",
+      "autor": "Profesor crocker",
+      "categoria": "Turismo",
+      "contenido": "Sabes de quien es la culpa timmy turner??!!!",
+      "fecha": "2025-10-29T12:04:14.962Z",
+      "votos": 1,
+      "votosUsuarios": {
+        "user_1761739421019_lezft24uy": "up"
+      },
+      "respuestas": [
+        {
+          "id": 5,
+          "autor": "Profesor crocker",
+          "contenido": "DE LOS PADRINOS MAGICOS!!!!",
+          "fecha": "2025-10-29T12:04:31.199Z",
+          "votos": 0,
+          "votosUsuarios": {}
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "funciona no me la compliques",
+      "autor": "Esteban",
+      "categoria": "Desarrollo de Software",
+      "contenido": "Maldito Rama",
+      "fecha": "2025-10-27T22:56:52.731Z",
+      "votos": 1,
+      "votosUsuarios": {
+        "user_1761605441925_b25bt5uuy": "up"
+      },
+      "respuestas": [
+        {
+          "id": 4,
+          "autor": "Esteban",
+          "contenido": "vaaamooooooooooo",
+          "fecha": "2025-10-27T22:57:03.702Z",
+          "votos": 1,
+          "votosUsuarios": {
+            "user_1761605441925_b25bt5uuy": "up"
+          }
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "titulo": "Bienvenidos al Foro Estudiantil ISAUI",
+      "autor": "Administración ISAUI",
+      "categoria": "General",
+      "contenido": "¡Bienvenidos al foro oficial...",
+      "fecha": "2024-01-15T10:30:00.000Z",
+      "votos": 27,
+      "respuestas": [
+        {
+          "id": 1,
+          "autor": "Ana López",
+          "contenido": "Excelente iniciativa...",
+          "fecha": "2024-01-15T11:00:00.000Z",
+          "votos": 9,
+          "votosUsuarios": {
+            "user_1761605441925_b25bt5uuy": "up"
+          }
+        },
+        {
+          "id": 3,
+          "autor": "Esteban",
+          "contenido": "Decime que andas porfavor",
+          "fecha": "2025-10-27T22:51:13.214Z",
+          "votos": 1,
+          "votosUsuarios": {
+            "user_1761605441925_b25bt5uuy": "up"
+          }
+        }
+      ],
+      "votosUsuarios": {
+        "user_1761605284805_o7cjw30rc": "up",
+        "user_1761605441925_b25bt5uuy": "up"
+      }
+    }
+  ],
+  "nextPostId": 9,
+  "nextReplyId": 7
+}
